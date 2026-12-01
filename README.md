@@ -4,10 +4,10 @@
 
 ## 실습 분야
 
-| 분야 | 최근 실습일 | 실습 환경 | 확인하는 내용 |
-|---|---|---|---|
-| [모델 최적화](./model-optimization/) | 2026.12.01 | PC CPU · TensorFlow / TFLite | 양자화·가지치기 전후의 분류 정확도와 모델 크기 |
-| [보드 추론](./board-inference/) | 2026.12.01 | TOPST AI-G · NPU | 이미지에서 검출한 객체와 보드 화면에 표시되는 실행 지표 |
+| 분야 | 실습 환경 | 확인하는 내용 |
+|---|---|---|
+| [모델 최적화](./model-optimization/) | PC CPU · TensorFlow / TFLite | 양자화·가지치기 전후의 분류 정확도와 모델 크기 |
+| [보드 추론](./board-inference/) | TOPST AI-G · NPU | 이미지에서 검출한 객체와 보드 화면에 표시되는 실행 지표 |
 
 ## 기록 방식
 
