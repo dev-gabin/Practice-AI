@@ -28,6 +28,22 @@ COCO128에서 입력 크기 640으로 YOLOv5su와 YOLOv8s를 평가했습니다.
 
 YOLOv8s는 기준 평가에서 이미지당 65.3 ms, 구조가 더 작은 YOLOv8n은 28.1 ms였습니다. YOLOv8n의 mAP50–95는 44.7%였습니다. COCO128에서 얻은 실습 결과입니다.
 
+## 모델별 탐지 결과
+
+### 정확도와 추론 시간
+
+COCO128에서 입력 크기 640으로 YOLOv5n, YOLOv8n, YOLO26n을 비교했습니다. 이 그래프는 앞의 양자화·가지치기 실험과 별도로 측정한 결과입니다. 그래프에서 왼쪽일수록 이미지 한 장을 빠르게 처리하고, 위쪽일수록 mAP50–95가 높습니다.
+
+![COCO128에서 YOLOv5n, YOLOv8n, YOLO26n의 mAP50–95와 이미지당 추론 시간 비교](assets/map_vs_speed.png)
+
+### 같은 이미지의 탐지 결과
+
+| YOLOv5n | YOLOv8n | YOLO26n |
+| --- | --- | --- |
+| ![YOLOv5n의 버스와 사람 탐지 결과](assets/compare_v5n.jpg) | ![YOLOv8n의 버스와 사람 탐지 결과](assets/compare_v8n.jpg) | ![YOLO26n의 버스와 사람 탐지 결과](assets/compare_26n.jpg) |
+
+다른 모델의 탐지 결과도 볼 수 있습니다. [YOLOv5s](assets/compare_v5s.jpg) · [YOLOv8s](assets/compare_v8s.jpg) · [YOLO26s](assets/compare_26s.jpg)
+
 ## 실행
 
 Jupyter에서 ultralytics, torch, matplotlib, opencv-python을 사용할 수 있는 환경을 선택합니다. 모델 가중치와 COCO128은 첫 실행 시 내려받을 수 있습니다. ONNX 내보내기에는 onnx가 필요합니다. OpenCV 창 실습은 로컬 GUI에서 선택 실행하며, 기본 입력은 Ultralytics 예제 이미지입니다.
