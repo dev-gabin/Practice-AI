@@ -1,6 +1,7 @@
 """Inspect an AI-G bundle and summarize tc-nn-app logs offline."""
 import argparse
 import json
+import math
 import re
 from pathlib import Path
 
@@ -17,7 +18,12 @@ def inspect_bundle(folder):
 
 def parse(text):
     counts = re.findall(r"\b(\d+)\s+objects?\s+(?:is|are)\s+detected\b", text)
-    hits = re.findall(r"class:\s*(\d+)\s+score:\s*(\d+(?:\.\d+)?)", text)
+    hits = re.findall(r"class:\s*(\d+)\s+score:[ \t]*(\S+)", text)
+    for _, token in hits:
+        if not re.fullmatch(r"(?:\d+(?:\.\d+)?|\.\d+)(?:[eE][+-]?\d+)?", token):
+            raise ValueError("Invalid detection score")
+        if not math.isfinite(float(token)):
+            raise ValueError("Non-finite detection score")
     if len(counts) != 1 or int(counts[0]) != len(hits):
         raise ValueError("Expected one complete detection summary per log")
     flags = []
