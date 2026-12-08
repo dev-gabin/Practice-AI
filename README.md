@@ -18,6 +18,10 @@ PC에서 컴퓨터 비전 모델을 경량화하고, TOPST AI-G 보드에서 객
 
 [입력별 검출 점수와 NPU 사용률 보기](./board-inference/object-detection/)
 
+## 온디바이스 AI 수업 노트
+
+[Raspberry Pi 5 모델 비교와 TOPST AI-G 배포 과정](./board-inference/)에서 보드 초기 설정, YOLO 모델 변환, D3-G 연동과 로컬 GPU 학습 순서를 정리했습니다. 수업에서 다룬 과정과 직접 측정한 결과를 구분해 표시했습니다.
+
 ## 기록 방식
 
 실습별 폴더의 README에 실행 환경, 실험 조건과 결과를 정리하고 확인된 실습 날짜를 함께 기록합니다. PC 실습은 각 폴더의 Jupyter 노트북에서 코드와 실행 흐름을 확인할 수 있습니다.
