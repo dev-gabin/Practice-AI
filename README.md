@@ -10,13 +10,15 @@ PC에서 컴퓨터 비전 모델을 경량화하고, TOPST AI-G 보드에서 객
 | [Fashion-MNIST 분류](./model-optimization/fashion-mnist-pytorch/) | PyTorch | 동적 INT8 적용 후 정확도는 89.64%로 원본보다 0.01%p 낮았고, 직렬화 크기는 약 811 KiB에서 221 KiB로 줄었습니다. |
 | [YOLO 객체 탐지](./model-optimization/yolo/) | PyTorch · Ultralytics | COCO128에서 YOLOv8s의 mAP50–95는 원본 59.0%, 채널별 8비트 모의 양자화 58.9%, 4비트 18.8%였습니다. |
 
+[웹캠 입력 비교](./model-optimization/yolo/#웹캠-입력으로-비교한-cpu-처리-속도)에서는 같은 프레임을 처리할 때 YOLOv8s 원본과 8비트 모의 양자화 모델이 모두 4.4 FPS, YOLOv8n이 10.3 FPS를 기록했습니다.
+
 [양자화·가지치기 결과 비교 및 실습 노트북](./model-optimization/)
 
 ## TOPST AI-G에서 객체 탐지
 
 사람과 강아지 정지 이미지를 각각 입력하고 검출 점수, 네트워크별 실행 시간, NPU 사용률을 기록했습니다. 두 입력 모두 보드 화면에 Network 0은 17 ms, Network 1은 1 ms로 표시됐습니다. 각 값은 개별 실행 화면에서 확인한 수치이며 전체 처리 시간과 반복 측정 평균은 따로 측정하지 않았습니다.
 
-[입력별 검출 점수와 NPU 사용률 보기](./board-inference/object-detection/)
+[입력별 검출 점수, NPU 사용률과 MB2-SSD-Lite 로그 보기](./board-inference/object-detection/)
 
 ## 온디바이스 AI 수업 노트
 
