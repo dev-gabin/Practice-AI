@@ -1,22 +1,23 @@
 # Practice-AI
 
+PC에서 컴퓨터 비전 모델을 경량화하고, TOPST AI-G 보드에서 객체 탐지 결과를 확인한 실습 기록입니다. PC 최적화 실험과 보드 데모는 서로 다른 모델을 사용했습니다.
 
-컴퓨터 비전 모델의 정확도와 크기를 비교하고, 실제 보드에서 AI 추론 결과를 확인하는 실습 기록입니다.
+## PC에서 모델 최적화
 
-
-## 실습 분야
-
-
-| 분야 | 실습 환경 | 확인하는 내용 |
+| 실습 | 환경 | 주요 결과 |
 |---|---|---|
-| [모델 최적화](./model-optimization/) | PC CPU · TensorFlow / TFLite | 양자화·가지치기 전후의 분류 정확도와 모델 크기 |
-| [Fashion-MNIST 모델 최적화](./model-optimization/fashion-mnist-pytorch/) | PC CPU · PyTorch | CNN 양자화·가지치기 전후의 정확도와 크기 |
-| [YOLO 모델 최적화](./model-optimization/yolo/) | PC CPU · PyTorch / Ultralytics | 양자화·가지치기 전후의 mAP와 CPU 추론 시간 |
-| [객체 탐지](./board-inference/object-detection/) | TOPST AI-G · NPU | 이미지에서 검출한 객체와 보드 화면에 표시되는 실행 지표 |
+| [Fashion-MNIST 분류](./model-optimization/fashion-mnist/) | TensorFlow · TFLite | INT8 변환으로 파일 크기가 812 KiB에서 211 KiB로 줄고 정확도는 87.85%에서 87.83%로 변했습니다. |
+| [Fashion-MNIST 분류](./model-optimization/fashion-mnist-pytorch/) | PyTorch | 동적 INT8 적용 후 정확도는 89.64%로 원본보다 0.01%p 낮았고, 직렬화 크기는 약 811 KiB에서 221 KiB로 줄었습니다. |
+| [YOLO 객체 탐지](./model-optimization/yolo/) | PyTorch · Ultralytics | COCO128에서 YOLOv8s의 mAP50–95는 원본 59.0%, 채널별 8비트 모의 양자화 58.9%, 4비트 18.8%였습니다. |
 
+[양자화·가지치기 결과 비교 및 실습 노트북](./model-optimization/)
+
+## TOPST AI-G에서 객체 탐지
+
+사람과 강아지 정지 이미지를 각각 입력하고 검출 점수, 네트워크별 실행 시간, NPU 사용률을 기록했습니다. 두 입력 모두 보드 화면에 Network 0은 17 ms, Network 1은 1 ms로 표시됐습니다. 각 값은 개별 실행 화면에서 확인한 수치이며 전체 처리 시간과 반복 측정 평균은 따로 측정하지 않았습니다.
+
+[입력별 검출 점수와 NPU 사용률 보기](./board-inference/object-detection/)
 
 ## 기록 방식
 
-
-각 분야 아래에 실습 주제별 폴더를 두고, 실습 날짜·환경·결과는 해당 폴더의 README에 기록합니다. Jupyter 노트북이 있는 실습은 같은 폴더에서 코드와 실행 흐름을 볼 수 있습니다.
-
+실습별 폴더의 README에 실행 환경, 실험 조건과 결과를 정리하고 확인된 실습 날짜를 함께 기록합니다. PC 실습은 각 폴더의 Jupyter 노트북에서 코드와 실행 흐름을 확인할 수 있습니다.
