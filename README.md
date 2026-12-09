@@ -2,6 +2,10 @@
 
 PC에서 컴퓨터 비전 모델을 경량화하고, TOPST AI-G 보드에서 객체 탐지 결과를 확인한 실습 기록입니다. PC 최적화 실험과 보드 데모는 서로 다른 모델을 사용했습니다.
 
+## 엣지 AI 관제 시스템
+
+[시스템 구조와 실시간 관찰 결과](./board-inference/edge-monitoring/)에서 Raspberry Pi 5의 탐지 결과가 D3-G를 거쳐 AI-G의 재검증으로 이어지는 과정을 정리했습니다. [오프라인 예제](./board-inference/edge-monitoring/replay.py)로 짧은 가림과 중복 메시지가 사건 수에 미치는 영향을 확인할 수 있습니다.
+
 ## 실습 코드
 
 [YOLO 학습부터 ONNX 출력 검증까지](./vision-lab/)에서 데이터 준비, 모델 학습, 그래프 분리와 보드 로그 분석 코드를 확인할 수 있습니다. `python smoke.py`로 합성 이미지 생성부터 ONNX 출력 비교까지 CPU에서 실행할 수 있습니다.

@@ -32,6 +32,7 @@ PC의 YOLO 비교 그래프는 Raspberry Pi 5에서 측정한 결과로 사용�
 | 12월 4일 | AI-G 모델 변환 | ONNX 모델의 입출력을 확인하고 변환 도구로 보드용 모델 폴더 구성 |
 | 12월 7일 | 사용자 모델 배포와 D3-G 연동 | YOLOv8n과 직접 학습한 모델의 변환 과정 비교, D3-G와 AI-G 사이의 영상 입력 및 추론 역할 구분 |
 | 12월 8일 | [GPU 학습과 검증 지표](../model-optimization/gpu-training/) | RTX 4060과 CPU의 행렬 곱 비교, COCO8 학습, 입력 해상도별 출력 격자, 헬멧 검출 F1 계산과 AI-G 네트워크 점검 |
+| 12월 9일 | [엣지 AI 관제 시스템](./edge-monitoring/) | Raspberry Pi 5의 탐지 결과를 MQTT로 전송하고 D3-G에서 저장한 뒤 AI-G 판정이 관제 화면에 반영되는 과정 확인 |
 
 ## YOLO 모델을 AI-G에 배포하는 과정
 
