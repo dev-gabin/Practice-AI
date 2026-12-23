@@ -74,4 +74,4 @@ python board.py logs --bundle model_folder
 
 [board.py](board.py)는 파일마다 검출 요약이 한 번 있는 tc-nn-app 로그를 읽습니다. 선택한 폴더의 `net.so`, `npu_cmd.bin`, `quantized_network.bin` 유무와 크기도 확인합니다. `with_boxes`는 박스가 나온 로그 수이며 정확도가 아닙니다. `flagged`는 오류, 인터럽트 또는 정상 종료 문구 누락이 있는 로그 수입니다. 두 집계는 겹칠 수 있습니다.
 
-[기존 보드 실습 결과](../board-inference/object-detection/) · [YOLO 최적화 실험](../model-optimization/yolo/) · [전체 목록](../README.md)
+[기존 보드 실습 결과](../board-inference/object-detection/) · [YOLO 최적화 실습](../model-optimization/yolo/) · [전체 목록](../README.md)
